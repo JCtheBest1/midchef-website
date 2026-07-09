@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MidChef 深夜食堂 | iOS AI食材菜谱App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb',
+                        dark: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            }
+            .bg-glass {
+                background: rgba(255,255,255,0.7);
+                backdrop-filter: blur(10px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+<!-- 导航栏 -->
+<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-serif font-bold tracking-wide">MidChef 深夜食堂</h1>
+        <div class="flex gap-6 text-sm items-center">
+            <a href="#feature" class="hover:text-primary transition">核心功能</a>
+            <a href="#tech" class="hover:text-primary transition">技术架构</a>
+            <a href="#guide" class="hover:text-primary transition">使用流程</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 首屏Hero -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+    <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-4xl md:text-5xl font-serif font-bold leading-tight mb-6">
+            冰箱随手一拍<br>AI 自动搞定一日三餐
+        </h2>
+        <p class="text-lg text-slate-600 mb-4">在家办公，更要吃口像样的</p>
+        <div class="inline-block bg-blue-50 text-primary px-3 py-1 rounded-full text-sm mb-8">
+            基于 <span class="font-semibold">Doubao-Seed-2.1</span> 多模态大模型驱动
+        </div>
+        <blockquote class="border-l-4 border-primary pl-4 text-slate-500 mb-8 text-left mx-auto max-w-xl">
+            「创作可以暂停，吃饭不能。项目 deadline 再紧，也别忘了给身体和灵感留一口热饭。」
+        </blockquote>
+        <div class="mt-8 flex flex-wrap justify-center gap-3 text-sm">
+            <span class="px-3 py-1 bg-slate-100 rounded-lg">📷 本地离线食材识别</span>
+            <span class="px-3 py-1 bg-slate-100 rounded-lg">🎲 摇一摇菜谱盲盒</span>
+            <span class="px-3 py-1 bg-slate-100 rounded-lg">👤 多身份口味定制</span>
+            <span class="px-3 py-1 bg-slate-100 rounded-lg">🔒 不上传图片 隐私安全</span>
+        </div>
+    </div>
+</section>
+
+<!-- 核心功能板块 -->
+<section id="feature" class="bg-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h3 class="text-3xl font-serif font-bold mb-3">四大核心功能</h3>
+            <p class="text-slate-500">依托 Doubao-Seed-2.1 多模态能力，重构懒人做饭体验</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- 功能1 -->
+            <div class="group border border-slate-200 rounded-2xl p-8 hover:border-primary hover:shadow-lg transition">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-xl mb-4">📸</div>
+                <h4 class="text-xl font-semibold mb-2">拍一拍认食材 · 视觉识别</h4>
+                <p class="text-slate-600">调用 Doubao-Seed-2.1 视觉多模态能力，拍摄冰箱即可自动识别所有剩余食材，相册图片同样支持。<br><strong>全程本机离线运算，原图绝不上传网络</strong>，保护居家隐私，一键生成冰箱食材清单。</p>
+            </div>
+            <!-- 功能2 -->
+            <div class="group border border-slate-200 rounded-2xl p-8 hover:border-primary hover:shadow-lg transition">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-xl mb-4">🍽️</div>
+                <h4 class="text-xl font-semibold mb-2">今晚怎么吃法 · 智能菜谱匹配</h4>
+                <p class="text-slate-600">大模型读取现有食材库，结合你的身份与口味偏好，优先推荐耗时最短、步骤最简、无需额外采购的家常菜，一次性提供3道备选方案，适配忙碌赶工、没时间下厨的场景。</p>
+            </div>
+            <!-- 功能3 -->
+            <div class="group border border-slate-200 rounded-2xl p-8 hover:border-primary hover:shadow-lg transition">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-xl mb-4">🎲</div>
+                <h4 class="text-xl font-semibold mb-2">摇一摇盲盒 · 治愈选择困难</h4>
+                <p class="text-slate-600">录入食材后摇晃手机，Seed 大模型随机抽取可用菜谱盲盒，把晚饭选择权交给AI，彻底不用纠结“今天到底吃什么”，所有菜谱严格限定仅使用冰箱内已有原料。</p>
+            </div>
+            <!-- 功能4 -->
+            <div class="group border border-slate-200 rounded-2xl p-8 hover:border-primary hover:shadow-lg transition">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-xl mb-4">📖</div>
+                <h4 class="text-xl font-semibold mb-2">食材清单 & 剩菜日记</h4>
+                <p class="text-slate-600">自动归档所有识别食材，记录每一次烹饪记录，生成个人剩菜日记。随时查看冰箱库存，避免食材长期放置过期浪费，精细化管理居家食材储备。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 技术核心 Doubao-Seed-2.1 -->
+<section id="tech" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h3 class="text-3xl font-serif font-bold mb-3">Doubao-Seed-2.1 技术赋能</h3>
+            <p class="text-slate-500">双模块驱动：多模态图像识别 + 个性化语言菜谱生成</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-8 rounded-2xl shadow-sm">
+                <h5 class="font-bold text-lg mb-3">🔍 视觉识别层</h5>
+                <ul class="text-slate-600 space-y-2 text-sm">
+                    <li>• 针对冰箱杂乱场景专项优化模型</li>
+                    <li>• 重叠食材、袋装半成品均可精准识别</li>
+                    <li>• 识别结果支持手动编辑增删</li>
+                    <li>• 轻量化本地部署，无需联网请求接口</li>
+                </ul>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm">
+                <h5 class="font-bold text-lg mb-3">📝 菜谱生成层</h5>
+                <ul class="text-slate-600 space-y-2 text-sm">
+                    <li>• 根据身份标签定制话术与菜品倾向</li>
+                    <li>• 支持中日韩泰意等多国菜系风格生成</li>
+                    <li>• 拆解极简3步操作，附带时长&热量参考</li>
+                    <li>• 优先推荐免盯锅、可并行工作的烹饪方式</li>
+                </ul>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm">
+                <h5 class="font-bold text-lg mb-3">🔐 隐私安全架构</h5>
+                <ul class="text-slate-600 space-y-2 text-sm">
+                    <li>• 图片解析全程iOS设备本地完成</li>
+                    <li>• 食材清单、照片不会上传至云端服务器</li>
+                    <li>• 默认离线可用，断网不影响核心功能</li>
+                    <li>• 无后台数据采集，本地存储所有用户数据</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 身份&口味说明 -->
+        <div class="mt-16 bg-primary/5 p-8 rounded-2xl border border-primary/20">
+            <h5 class="font-bold text-xl mb-4">多身份场景适配</h5>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="px-4 py-2 bg-white rounded-lg border border-slate-200">论文课业学生党</span>
+                <span class="px-4 py-2 bg-white rounded-lg border border-slate-200">加班互联网打工人</span>
+                <span class="px-4 py-2 bg-white rounded-lg border border-slate-200">独居上班族</span>
+                <span class="px-4 py-2 bg-white rounded-lg border border-slate-200">居家自由职业</span>
+                <span class="px-4 py-2 bg-white rounded-lg border border-slate-200">自定义身份</span>
+            </div>
+            <h5 class="font-bold text-xl mb-4">全球菜系口味可选</h5>
+            <div class="flex flex-wrap gap-3">
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">中国家常</span>
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">日本</span>
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">韩国</span>
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">泰国</span>
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">美国</span>
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">意大利</span>
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">墨西哥</span>
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">印度</span>
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">法国</span>
+                <span class="px-3 py-1 bg-white rounded-lg border text-sm">东南亚</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 使用流程 -->
+<section id="guide" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h3 class="text-3xl font-serif font-bold mb-3">三步上手 MidChef</h3>
+            <p class="text-slate-500">零学习成本，打开即可开始做饭</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center text-2xl mx-auto mb-4">1</div>
+                <h4 class="font-semibold text-lg mb-2">拍一拍冰箱</h4>
+                <p class="text-slate-600">对着冰箱拍摄照片，AI自动识别全部剩余食材，生成清单</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center text-2xl mx-auto mb-4">2</div>
+                <h4 class="font-semibold text-lg mb-2">获取菜谱方案</h4>
+                <p class="text-slate-600">一键智能推荐，或是摇一摇手机抽取盲盒菜谱</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center text-2xl mx-auto mb-4">3</div>
+                <h4 class="font-semibold text-lg mb-2">跟着步骤制作</h4>
+                <p class="text-slate-600">极简分步指引，照着操作就能完成一餐热饭</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="bg-dark text-slate-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+        <p class="mb-2">MidChef 深夜食堂 © 2026 All Rights Reserved</p>
+        <p>Powered by Doubao-Seed-2.1 Multimodal Large Language Model</p>
+        <div class="mt-4 flex justify-center gap-6">
+            <a href="#" class="hover:text-white transition">隐私协议</a>
+            <a href="#" class="hover:text-white transition">使用条款</a>
+            <a href="https://github.com/JCtheBest1/midchef-website" class="hover:text-white transition">GitHub 项目主页</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
